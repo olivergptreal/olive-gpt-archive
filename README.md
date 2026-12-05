@@ -21,6 +21,7 @@ Every Olive GPT game in one place, behind a members-only login, with a live chat
 | --- | --- |
 | Haunted GPT House | `games/haunted-gpt-house.html` |
 | Strikepoint | `games/strikepoint.html` |
+| Hearthside | `games/hearthside.html` |
 | Instrument Legend | `games/instrument-legend.html` |
 | Overtake | `games/overtake.html` |
 | Oliver GPT Flight | `games/oliver-gpt-flight.html` |
