@@ -423,4 +423,55 @@ svg('need-for-speed-oliver', f"""
 <radialGradient id="copG"><stop offset="0" stop-color="#ff2828" stop-opacity=".3"/><stop offset="1" stop-color="#2a5aff" stop-opacity="0"/></radialGradient>
 <radialGradient id="nfsVig" cx=".5" cy=".5" r=".75"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#080602" stop-opacity=".7"/></radialGradient>""")
 
+# ---------------------------------------------------------------- Bro Theft Wars (low-poly sandbox city, bro in shades, cops)
+def star(cx, cy, r, fill):
+    import math
+    pts = ' '.join(f'{cx+math.cos(-math.pi/2+i*math.pi/5)*(r if i%2==0 else r*.45):.1f},{cy+math.sin(-math.pi/2+i*math.pi/5)*(r if i%2==0 else r*.45):.1f}' for i in range(10))
+    return f'<polygon points="{pts}" fill="{fill}" stroke="#111" stroke-width="2.5"/>'
+svg('bro-theft-wars', f"""
+<rect width="640" height="360" fill="url(#btSky)"/>
+<circle cx="110" cy="70" r="34" fill="#fff3b0"/>
+<g>
+ <polygon points="0,250 0,120 70,110 70,250" fill="#7a8fb0"/><polygon points="70,250 70,110 96,120 96,250" fill="#5d7096"/>
+ <polygon points="120,250 120,80 200,70 200,250" fill="#9aa9c4"/><polygon points="200,250 200,70 226,82 226,250" fill="#7586a6"/>
+ <polygon points="440,250 440,96 520,86 520,250" fill="#8a9cbc"/><polygon points="520,250 520,86 548,98 548,250" fill="#6a7c9e"/>
+ <polygon points="560,250 560,140 640,132 640,250" fill="#a3b0c8"/>
+ <g fill="#ffe7a0" opacity=".6">{''.join(f'<rect x="{x}" y="{y}" width="9" height="11"/>' for x in (132,152,172,452,472,492) for y in (100,124,148,172,196))}</g>
+</g>
+<rect x="250" y="150" width="120" height="100" fill="#e8c27a"/><polygon points="244,150 310,118 376,150" fill="#c9503a"/>
+<rect x="262" y="166" width="96" height="22" fill="#2f2f38"/><text x="310" y="183" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-size="15" fill="#ffd21a">BRO MART</text>
+<rect x="290" y="205" width="40" height="45" fill="#4a6fa0"/>
+<polygon points="0,250 640,250 640,360 0,360" fill="#3c3d44"/>
+<polygon points="0,244 640,244 640,256 0,256" fill="#9a9ca3"/>
+<g fill="#e8e8e8">{''.join(f'<rect x="{x}" y="300" width="40" height="6"/>' for x in range(10, 640, 80))}</g>
+<g transform="translate(470 296)">
+ <polygon points="-90,0 -82,-26 -40,-30 -20,-52 40,-52 60,-30 92,-24 96,0" fill="#e6402e"/>
+ <polygon points="-16,-30 -2,-48 36,-48 52,-30" fill="#1b2638"/><line x1="18" y1="-48" x2="18" y2="-30" stroke="#e6402e" stroke-width="4"/>
+ <polygon points="-90,0 96,0 92,8 -86,8" fill="#a82a1e"/>
+ <circle cx="-52" cy="8" r="15" fill="#151515"/><circle cx="-52" cy="8" r="6" fill="#bbb"/><circle cx="60" cy="8" r="15" fill="#151515"/><circle cx="60" cy="8" r="6" fill="#bbb"/>
+ <rect x="88" y="-20" width="8" height="7" fill="#fff6c8"/>
+</g>
+<g transform="translate(200 300)">
+ <ellipse cx="0" cy="4" rx="34" ry="7" fill="#000" opacity=".3"/>
+ <rect x="-15" y="-36" width="12" height="38" fill="#2f4a7a"/><rect x="3" y="-36" width="12" height="38" fill="#2f4a7a"/>
+ <rect x="-17" y="0" width="16" height="6" fill="#f2f2f2"/><rect x="1" y="0" width="16" height="6" fill="#f2f2f2"/>
+ <polygon points="-22,-92 22,-92 26,-36 -26,-36" fill="#f2a43a"/>
+ <rect x="-34" y="-90" width="12" height="42" fill="#f2a43a" transform="rotate(14 -28 -90)"/>
+ <rect x="22" y="-90" width="12" height="40" fill="#f2a43a" transform="rotate(-50 28 -90)"/>
+ <rect x="-14" y="-124" width="28" height="32" rx="3" fill="#e0b48a"/>
+ <rect x="-16" y="-130" width="32" height="10" fill="#4a2f1c"/>
+ <rect x="-15" y="-114" width="30" height="8" fill="#111"/><rect x="-13" y="-113" width="9" height="5" fill="#3a6aff" opacity=".5"/>
+ <rect x="-6" y="-100" width="12" height="3" fill="#7a3a2a"/>
+</g>
+<g transform="translate(500 70) rotate(-8)">
+ <ellipse cx="0" cy="0" rx="46" ry="18" fill="#1d2433"/><polygon points="-40,-4 -110,-2 -110,4 -40,6" fill="#1d2433"/><rect x="-114" y="-14" width="6" height="22" fill="#1d2433"/>
+ <ellipse cx="18" cy="-2" rx="18" ry="10" fill="#8fc8ff" opacity=".7"/><rect x="-18" y="-4" width="26" height="6" fill="#fff"/>
+ <line x1="-80" y1="-24" x2="80" y2="-20" stroke="#aaa" stroke-width="3"/><rect x="-3" y="-24" width="6" height="8" fill="#555"/>
+ <line x1="-30" y1="20" x2="30" y2="20" stroke="#555" stroke-width="3"/>
+ <circle cx="-8" cy="14" r="4" fill="#ff3030"/><circle cx="6" cy="14" r="4" fill="#3a6aff"/>
+</g>
+<path d="M500 90 L420 250 L580 250Z" fill="#fffbe0" opacity=".12"/>
+<g transform="translate(476 24)">{''.join(star(i*34, 0, 13, '#fff' if i < 4 else 'rgba(0,0,0,.35)') for i in range(5))}</g>""",
+"""<linearGradient id="btSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f9be8"/><stop offset="1" stop-color="#cfe6fb"/></linearGradient>""")
+
 print('covers written to', os.path.abspath(OUT))
