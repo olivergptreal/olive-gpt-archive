@@ -379,4 +379,48 @@ svg('hearthside', """
 """<linearGradient id="hsSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5aa8"/><stop offset=".55" stop-color="#f2a7b8"/><stop offset="1" stop-color="#ffd8a0"/></linearGradient>
 <radialGradient id="warm" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#fff2c4" stop-opacity=".8"/><stop offset="1" stop-color="#f0a040" stop-opacity=".3"/></radialGradient>""")
 
+# ---------------------------------------------------------------- Need for Speed Oliver (top-down night street racing; no brand art)
+def tcar(x, y, ang, L, W, col, stripe=None, cop=False):
+    out = f'<g transform="translate({x} {y}) rotate({ang})">'
+    out += f'<rect x="{-L/2+3}" y="{-W/2+4}" width="{L}" height="{W}" rx="3" fill="#000" opacity=".5"/>'
+    out += f'<rect x="{-L/2-2}" y="{-W/2-1}" width="9" height="{W+2}" fill="#0b0b0b"/><rect x="{L/2-11}" y="{-W/2-1}" width="9" height="{W+2}" fill="#0b0b0b"/>'
+    out += f'<path d="M{L/2} {-W/2+5} L{L/2-6} {-W/2} L{-L/2+3} {-W/2} L{-L/2} {-W/2+3} L{-L/2} {W/2-3} L{-L/2+3} {W/2} L{L/2-6} {W/2} L{L/2} {W/2-5}Z" fill="{col}" stroke="#000" stroke-width="1.2"/>'
+    if stripe: out += f'<rect x="{-L/2}" y="-3" width="{L}" height="6" fill="{stripe}"/>'
+    out += f'<rect x="{L*0.02}" y="{-W*0.36}" width="{L*0.15}" height="{W*0.72}" fill="#0f1c2e"/><rect x="{-L*0.28}" y="{-W*0.34}" width="{L*0.09}" height="{W*0.68}" fill="#0f1c2e"/>'
+    out += f'<rect x="{L/2-2}" y="{-W/2+2}" width="2" height="4" fill="#fff6d0"/><rect x="{L/2-2}" y="{W/2-6}" width="2" height="4" fill="#fff6d0"/>'
+    out += f'<rect x="{-L/2}" y="{-W/2+2}" width="2" height="4" fill="#ff3030"/><rect x="{-L/2}" y="{W/2-6}" width="2" height="4" fill="#ff3030"/>'
+    if cop: out += '<rect x="-3" y="-8" width="5" height="7" fill="#ff3a3a"/><rect x="-3" y="1" width="5" height="7" fill="#3a7bff"/>'
+    return out + '</g>'
+beam = lambda x, y, ang: f'<g transform="translate({x} {y}) rotate({ang})"><path d="M24 -8 L210 -70 L210 70 L24 8Z" fill="url(#beamG)"/></g>'
+blds = ''
+for (x, y, w, h, c) in [(0,0,190,110,'#1b2236'),(250,0,150,110,'#1f1d33'),(460,0,180,110,'#16252e'),(0,230,190,130,'#232331'),(250,230,150,130,'#1a2030'),(460,230,180,130,'#1b2236')]:
+    blds += f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c}"/>'
+    blds += ''.join(f'<rect x="{x+14+(k*37)%(w-30)}" y="{y+16+(k*23)%(h-30)}" width="7" height="7" fill="{"#ffdc8c" if k%2 else "#78c8ff"}" opacity=".35"/>' for k in range(6))
+svg('need-for-speed-oliver', f"""
+<rect width="640" height="360" fill="#0a1214"/>
+{blds}
+<rect x="0" y="110" width="640" height="120" fill="#2a2b31"/>
+<rect x="190" y="0" width="60" height="360" fill="#2a2b31"/><rect x="400" y="0" width="60" height="360" fill="#2a2b31"/>
+<g fill="#d9a63a"><rect x="0" y="166" width="640" height="3"/><rect x="0" y="172" width="640" height="3"/></g>
+<g fill="#fff" opacity=".28"><rect x="0" y="116" width="640" height="2"/><rect x="0" y="222" width="640" height="2"/></g>
+<g stroke="#ff2bd6" stroke-width="3" opacity=".8"><line x1="0" y1="108" x2="190" y2="108"/><line x1="460" y1="232" x2="640" y2="232"/></g>
+<g stroke="#00e5ff" stroke-width="3" opacity=".7"><line x1="250" y1="108" x2="400" y2="108"/></g>
+<g stroke="#0d0d0d" stroke-width="4" stroke-linecap="round" opacity=".85"><path d="M60 196 Q160 196 230 150"/><path d="M60 208 Q170 208 240 160"/></g>
+<g fill="#bebec3" opacity=".22"><circle cx="70" cy="200" r="16"/><circle cx="110" cy="198" r="22"/><circle cx="150" cy="190" r="18"/></g>
+{beam(380,140,-4)}{beam(250,198,-28)}{beam(120,140,0)}
+<ellipse cx="380" cy="140" rx="40" ry="18" fill="#ff7a1a" opacity=".35"/>
+{tcar(380,140,-4,62,30,'#ff7a1a','#111')}
+{tcar(250,198,-28,58,28,'#2f7dff')}
+{tcar(120,140,0,60,29,'#eeeeee',None,True)}
+<circle cx="120" cy="140" r="60" fill="url(#copG)"/>
+<g fill="#ff7a1a"><rect x="560" y="122" width="8" height="8"/><rect x="560" y="138" width="8" height="8"/><rect x="560" y="154" width="8" height="8"/><rect x="560" y="170" width="8" height="8"/><rect x="560" y="186" width="8" height="8"/><rect x="560" y="202" width="8" height="8"/></g>
+<g fill="#fff"><rect x="568" y="122" width="8" height="8"/><rect x="568" y="138" width="8" height="8"/><rect x="568" y="154" width="8" height="8"/><rect x="568" y="170" width="8" height="8"/><rect x="568" y="186" width="8" height="8"/><rect x="568" y="202" width="8" height="8"/></g>
+<g fill="#fff"><rect x="560" y="130" width="8" height="8"/><rect x="560" y="146" width="8" height="8"/><rect x="560" y="162" width="8" height="8"/><rect x="560" y="178" width="8" height="8"/><rect x="560" y="194" width="8" height="8"/></g>
+<g fill="#111"><rect x="568" y="130" width="8" height="8"/><rect x="568" y="146" width="8" height="8"/><rect x="568" y="162" width="8" height="8"/><rect x="568" y="178" width="8" height="8"/><rect x="568" y="194" width="8" height="8"/></g>
+<rect width="640" height="360" fill="url(#nfsVig)"/>
+<rect width="640" height="360" fill="#968760" opacity=".12" style="mix-blend-mode:soft-light"/>""",
+"""<linearGradient id="beamG" x1="0" x2="1"><stop offset="0" stop-color="#fff0c8" stop-opacity=".35"/><stop offset="1" stop-color="#fff0c8" stop-opacity="0"/></linearGradient>
+<radialGradient id="copG"><stop offset="0" stop-color="#ff2828" stop-opacity=".3"/><stop offset="1" stop-color="#2a5aff" stop-opacity="0"/></radialGradient>
+<radialGradient id="nfsVig" cx=".5" cy=".5" r=".75"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#080602" stop-opacity=".7"/></radialGradient>""")
+
 print('covers written to', os.path.abspath(OUT))

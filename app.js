@@ -31,6 +31,7 @@ const GAMES = [
   { id: 'haunted-gpt-house', title: 'Haunted GPT House', genre: 'Horror', blurb: 'Survive six nights in a mansion stalked by Oliver GPT, Brad GPT and Owen AI.', meta: ['3D', 'Keyboard + mouse'] },
   { id: 'strikepoint', title: 'Strikepoint', genre: 'Shooter', blurb: 'Tactical first-person shooter with ten classic maps, bots and multiple modes.', meta: ['3D', 'Keyboard + mouse'] },
   { id: 'hearthside', title: 'Hearthside', genre: 'Life Sim', blurb: 'Build a home, live a life. Create Sims, design houses, pick careers and raise a household.', meta: ['Create-a-Sim', 'Build + Live modes'] },
+  { id: 'need-for-speed-oliver', title: 'Need for Speed Oliver', genre: 'Racing', blurb: 'Street racing in Burningham. Take over four crews, tune your ride, outrun the cops and claim the Crown.', meta: ['Career mode', '2P split-screen'] },
   { id: 'no-im-not-an-oliver', title: "No, I'm Not an Oliver", genre: 'Horror', blurb: "Someone's knocking. Check their eyes, teeth and shadow before you open the door.", meta: ['Night by night', 'Sound on'] },
   { id: 'oliver-bros', title: 'Oliver Bros', genre: 'Fighting', blurb: 'Platform brawler with seven fighters, four stages and one special per life.', meta: ['1P vs CPU', '2P local'] },
   { id: 'olive-wars', title: 'Olive Wars', genre: 'Action', blurb: 'Survive 100 waves of hostile food. Stack up to six weapons and a pile of traits.', meta: ['Roguelite', 'Touch ready'] },
