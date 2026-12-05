@@ -8,6 +8,7 @@ Every Olive GPT game in one place, behind a members-only login, with a live chat
 
 - **Login first:** opening the site asks for a username and password. New visitors create an account (username + password, confirmed twice). Tick *Keep me signed in* to skip the login on that device; otherwise you're asked again next time you open the site.
 - **Game library:** each game has its own cover picture, genre filter and search. Games open in a full-screen player with a back button; OliveCord opens in a new tab.
+- **Themes:** click the palette button (top right, or the olives under the login box) to switch between Olive, Midnight, Grape, Ember, Ocean, Black Olive and Light. The olive logo and browser-tab icon recolor to match, and your pick is saved on that device.
 - **Archive Chat:** click **Chat** (top left) to open the chat drawer on the left side. It stays available while you play.
   - Upload your own profile picture and set a display name (click your avatar, top right → *Edit profile*).
   - Messages are deleted after **20 days**.

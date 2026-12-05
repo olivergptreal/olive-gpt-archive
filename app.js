@@ -438,7 +438,7 @@ $('#me-btn').onclick = e => {
   const m = document.createElement('div');
   m.className = 'menu';
   m.innerHTML = `<div class="who">${avatar(pk, 36)}<div><strong>${esc(pr.name)}</strong><small>${u ? '@' + esc(u) : ''}</small></div></div>
-    <button data-m="profile">Edit profile</button><button data-m="password">Change password</button><button data-m="logout" class="danger">Log out</button>`;
+    <button data-m="profile">Edit profile</button><button data-m="theme">Theme</button><button data-m="password">Change password</button><button data-m="logout" class="danger">Log out</button>`;
   document.body.append(m);
   const r = e.currentTarget.getBoundingClientRect();
   m.style.top = r.bottom + 8 + 'px'; m.style.right = innerWidth - r.right + 'px';
@@ -447,6 +447,7 @@ $('#me-btn').onclick = e => {
     closeMenus();
     if (a === 'profile') profileModal();
     if (a === 'password') passwordModal();
+    if (a === 'theme') themeModal();
     if (a === 'logout') logOut();
   };
 };
@@ -604,6 +605,27 @@ function autosize() { const b = $('#chat-input'); b.style.height = 'auto'; b.sty
 $('#chat-form').onsubmit = e => { e.preventDefault(); sendChat(); };
 $('#chat-input').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); } };
 $('#chat-input').oninput = autosize;
+
+/* ------------------------------------------------------------------ themes */
+const TH = window.OGA_THEMES;
+function themeChips(t) { return [t.c.bg, t.c.panel2, t.c.accent].map(c => `<i style="background:${c}"></i>`).join(''); }
+function setTheme(id) { TH.apply(id); renderAuthThemes(); document.querySelectorAll('.theme-opt').forEach(b => b.classList.toggle('active', b.dataset.theme === id)); }
+function themeModal() {
+  modal(`<h2>Theme</h2><p class="sub">Pick the colors for the archive. The olive changes to match.</p>
+    <div class="theme-grid">${TH.list.map(t => `<button type="button" class="theme-opt ${t.id === TH.current() ? 'active' : ''}" data-theme="${t.id}">
+      <span class="sw">${TH.logoSVG(t.logo, 30)}<span class="chips">${themeChips(t)}</span></span>${esc(t.name)}</button>`).join('')}</div>
+    <div class="modal-foot"><button type="button" class="btn primary" data-close>Done</button></div>`, (w, close) => {
+    w.querySelector('.theme-grid').onclick = e => { const b = e.target.closest('[data-theme]'); if (b) setTheme(b.dataset.theme); };
+    w.querySelector('[data-close]').onclick = close;
+  });
+}
+function renderAuthThemes() {
+  const row = $('#auth-themes'); if (!row) return;
+  row.innerHTML = TH.list.map(t => `<button type="button" class="${t.id === TH.current() ? 'active' : ''}" data-theme="${t.id}" title="${esc(t.name)} theme" aria-label="${esc(t.name)} theme">${TH.logoSVG(t.logo, 28)}</button>`).join('');
+}
+$('#auth-themes').onclick = e => { const b = e.target.closest('[data-theme]'); if (b) setTheme(b.dataset.theme); };
+$('#theme-btn').onclick = themeModal;
+renderAuthThemes();
 
 /* ------------------------------------------------------------------ boot */
 try { if (localStorage.getItem('oga:chat') === '1' && innerWidth > 860) document.body.classList.add('chat-open'); } catch { /* ignore */ }
