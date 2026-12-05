@@ -24,6 +24,7 @@ Every Olive GPT game in one place, behind a members-only login, with a live chat
 | Hearthside | `games/hearthside.html` |
 | Need for Speed Oliver | `games/need-for-speed-oliver.html` |
 | Bro Theft Wars | `games/bro-theft-wars.html` |
+| Olive Kart | `games/olive-kart.html` |
 | Instrument Legend | `games/instrument-legend.html` |
 | Overtake | `games/overtake.html` |
 | Oliver GPT Flight | `games/oliver-gpt-flight.html` |
