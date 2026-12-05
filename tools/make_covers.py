@@ -224,4 +224,131 @@ svg('olivecord', '''
 </g>''',
 '''<linearGradient id="purp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2e1065"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>''')
 
+# ---------------------------------------------------------------- Olive Wars
+grid = ''.join(f'<line x1="{x}" y1="0" x2="{x}" y2="360" stroke="#cddbd8" stroke-width="1.5"/>' for x in range(0, 641, 40)) + ''.join(f'<line x1="0" y1="{y}" x2="640" y2="{y}" stroke="#cddbd8" stroke-width="1.5"/>' for y in range(0, 361, 40))
+foes = ''
+for (x, y, kind) in [(120, 90, 'tom'), (520, 80, 'chili'), (90, 270, 'cheese'), (540, 270, 'tom'), (430, 300, 'egg'), (200, 300, 'tom')]:
+    if kind == 'tom': foes += f'<circle cx="{x}" cy="{y}" r="24" fill="#e23b2e" stroke="#2a2118" stroke-width="4"/><path d="M{x} {y-22} l-10 -8 l10 3 l10 -8 z" fill="#3fa53f" stroke="#2a2118" stroke-width="3"/>'
+    if kind == 'chili': foes += f'<ellipse cx="{x}" cy="{y}" rx="16" ry="28" fill="#d92b1f" stroke="#2a2118" stroke-width="4" transform="rotate(35 {x} {y})"/>'
+    if kind == 'cheese': foes += f'<rect x="{x-26}" y="{y-22}" width="52" height="44" fill="#f5c935" stroke="#2a2118" stroke-width="4"/><circle cx="{x-10}" cy="{y+6}" r="6" fill="#d9a91f"/><circle cx="{x+12}" cy="{y-8}" r="5" fill="#d9a91f"/>'
+    if kind == 'egg': foes += f'<ellipse cx="{x}" cy="{y}" rx="21" ry="26" fill="#f4efe0" stroke="#2a2118" stroke-width="4"/>'
+    foes += f'<circle cx="{x-7}" cy="{y-4}" r="5" fill="#fff" stroke="#2a2118" stroke-width="2"/><circle cx="{x+7}" cy="{y-4}" r="5" fill="#fff" stroke="#2a2118" stroke-width="2"/><circle cx="{x-6}" cy="{y-3}" r="2" fill="#2a2118"/><circle cx="{x+8}" cy="{y-3}" r="2" fill="#2a2118"/>'
+shots = ''.join(f'<circle cx="{320+dx}" cy="{180+dy}" r="6" fill="#f0e2a8" stroke="#2a2118" stroke-width="2.5"/>' for dx, dy in [(-70,-34),(-120,-58),(80,-40),(140,-70),(60,40),(-60,48)])
+svg('olive-wars', f"""
+<rect width="640" height="360" fill="#f3ead2"/>{grid}
+<rect x="10" y="10" width="620" height="340" fill="none" stroke="#2a2118" stroke-width="5"/>
+{foes}{shots}
+<g transform="translate(320 180) scale(3)">
+ <ellipse cx="0" cy="0" rx="15" ry="18" fill="#8db83a" stroke="#2a2118" stroke-width="2.5"/>
+ <circle cx="0" cy="-13" r="5" fill="#e0372e" stroke="#2a2118" stroke-width="2"/>
+ <circle cx="-5.5" cy="-2" r="4.6" fill="#fff" stroke="#2a2118" stroke-width="1.6"/><circle cx="5.5" cy="-2" r="4.6" fill="#fff" stroke="#2a2118" stroke-width="1.6"/>
+ <circle cx="-4.5" cy="-1" r="2" fill="#2a2118"/><circle cx="6.5" cy="-1" r="2" fill="#2a2118"/>
+ <path d="M-4.5 5 Q0 10 4.5 5" fill="none" stroke="#2a2118" stroke-width="1.8" stroke-linecap="round"/>
+</g>""")
+
+# ---------------------------------------------------------------- Oliver GPT (chatbot)
+svg('oliver-gpt', """
+<rect width="640" height="360" fill="#1f2a1c"/>
+<rect x="150" y="20" width="340" height="340" rx="18" fill="#2b3827" stroke="#425138" stroke-width="3"/>
+<circle cx="190" cy="60" r="20" fill="#ffb627"/><text x="190" y="68" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="22" fill="#2a1d00">O</text>
+<rect x="222" y="48" width="120" height="12" rx="6" fill="#eef0e2"/><rect x="222" y="66" width="60" height="8" rx="4" fill="#7bd66b"/>
+<line x1="150" y1="98" x2="490" y2="98" stroke="#425138" stroke-width="3"/>
+<rect x="172" y="118" width="210" height="44" rx="16" fill="#1f2a1c" stroke="#425138" stroke-width="2"/><rect x="188" y="134" width="150" height="10" rx="5" fill="#a9b49a"/>
+<rect x="300" y="178" width="168" height="40" rx="16" fill="#e7ead6"/><rect x="316" y="193" width="120" height="10" rx="5" fill="#425138"/>
+<rect x="172" y="234" width="240" height="44" rx="16" fill="#1f2a1c" stroke="#425138" stroke-width="2"/><rect x="188" y="250" width="180" height="10" rx="5" fill="#a9b49a"/>
+<rect x="172" y="296" width="70" height="38" rx="16" fill="#1f2a1c" stroke="#425138" stroke-width="2"/>
+<g fill="#ffb627"><circle cx="192" cy="315" r="5"/><circle cx="207" cy="315" r="5" opacity=".7"/><circle cx="222" cy="315" r="5" opacity=".4"/></g>""")
+
+# ---------------------------------------------------------------- Super Oliver Grand Prix
+road = ''
+for i in range(28):
+    y = 180 + i * 6.5
+    p = (y - 180) / 180
+    rw = 8 + p * 360
+    stripe = (i // 2) % 2
+    road += f'<rect x="0" y="{y:.1f}" width="640" height="7" fill="{"#2f9a40" if stripe else "#3ab04a"}"/>'
+    road += f'<rect x="{320-rw*1.12:.1f}" y="{y:.1f}" width="{rw*2.24:.1f}" height="7" fill="{"#e03030" if stripe else "#fff"}"/>'
+    road += f'<rect x="{320-rw:.1f}" y="{y:.1f}" width="{rw*2:.1f}" height="7" fill="{"#7a7a8a" if stripe else "#70707e"}"/>'
+    if stripe: road += f'<rect x="{318-p*4:.1f}" y="{y:.1f}" width="{4+p*8:.1f}" height="7" fill="#f4f4a0"/>'
+def car(cx, by, w, col):
+    u = w / 20
+    r = lambda a, b, cw, h, c: f'<rect x="{cx-w/2+a*u:.1f}" y="{by-13*u+b*u:.1f}" width="{cw*u:.1f}" height="{h*u:.1f}" fill="{c}"/>'
+    return (r(0,11.6,20,1.4,'rgba(10,5,40,.45)') + r(2.6,2,14.8,6.2,'#0a0a14') + r(3.2,2.6,13.6,5.6,col) + r(4.4,3.8,11.2,4,'#0f1c2e')
+      + r(-.2,7.4,20.4,5,'#0a0a14') + r(.4,7.8,19.2,3.8,col) + r(1.3,8.9,4,1.2,'#ff3020') + r(14.7,8.9,4,1.2,'#ff3020')
+      + r(7.5,9.5,5,1.6,'#f4f0d8') + r(-.4,8.6,3.4,4.4,'#0a0a14') + r(17,8.6,3.4,4.4,'#0a0a14'))
+svg('super-oliver-grand-prix', f"""
+<rect width="640" height="180" fill="url(#gpSky)"/>
+<circle cx="500" cy="60" r="30" fill="#fff6a0"/>
+<g fill="#fff"><circle cx="110" cy="50" r="18"/><circle cx="134" cy="40" r="22"/><circle cx="158" cy="50" r="18"/><circle cx="330" cy="80" r="14"/><circle cx="348" cy="72" r="18"/><circle cx="366" cy="80" r="14"/></g>
+<path d="M0 180 Q80 140 160 168 T320 160 T480 166 T640 150 V182 H0Z" fill="#2a9a48"/>
+{road}
+{car(250, 228, 70, '#ff4fb8')}{car(390, 250, 92, '#ffd020')}{car(300, 345, 210, '#2860e0')}
+<rect width="640" height="360" fill="url(#scan)" opacity=".5"/>""",
+"""<linearGradient id="gpSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2060d8"/><stop offset=".5" stop-color="#58a0ff"/><stop offset="1" stop-color="#b0daff"/></linearGradient>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity=".25"/></pattern>""")
+
+# ---------------------------------------------------------------- Oliver Clicker
+chk = ''.join(f'<rect x="{x}" y="{y}" width="24" height="24" fill="#000" opacity=".09"/>' for x in range(0, 640, 24) for y in range(0, 360, 24) if (x // 24 + y // 24) % 2 == 0)
+crumbs = ''.join(f'<rect x="{x}" y="{y}" width="8" height="8" fill="#7a4a24"/>' for x, y in [(380,90),(410,120),(250,100),(230,140),(420,250),(220,240)])
+svg('oliver-clicker', f"""
+<rect width="640" height="360" fill="#d9b078"/>{chk}
+<rect x="196" y="22" width="248" height="44" fill="#17100a" stroke="#2a1508" stroke-width="4"/>
+<rect x="216" y="36" width="140" height="14" fill="#fff"/><rect x="366" y="36" width="58" height="14" fill="#ffd24a"/>
+<g transform="translate(320 205)">
+ <circle r="112" fill="#000" opacity=".25" transform="translate(8 8)"/>
+ <circle r="112" fill="#c98a4b" stroke="#2a1508" stroke-width="8"/>
+ <g fill="#5a3015"><rect x="-70" y="-60" width="18" height="18"/><rect x="40" y="-74" width="18" height="18"/><rect x="58" y="30" width="18" height="18"/><rect x="-80" y="34" width="18" height="18"/><rect x="-14" y="62" width="18" height="18"/></g>
+ <rect x="-44" y="-30" width="26" height="26" fill="#fff" stroke="#2a1508" stroke-width="5"/><rect x="18" y="-30" width="26" height="26" fill="#fff" stroke="#2a1508" stroke-width="5"/>
+ <rect x="-34" y="-20" width="12" height="12" fill="#2a1508"/><rect x="28" y="-20" width="12" height="12" fill="#2a1508"/>
+ <rect x="-30" y="18" width="60" height="12" fill="#2a1508"/><rect x="-10" y="28" width="22" height="22" fill="#e0505a" stroke="#2a1508" stroke-width="4"/>
+</g>
+{crumbs}
+<g font-family="monospace" font-weight="700" font-size="26" fill="#fff" stroke="#000" stroke-width="5" paint-order="stroke"><text x="470" y="130">+1</text><text x="140" y="190">+1</text></g>""")
+
+# ---------------------------------------------------------------- Oliver Bros (generic fighters only)
+svg('oliver-bros', """
+<rect width="640" height="360" fill="url(#brosSky)"/>
+<circle cx="530" cy="70" r="30" fill="#fff2a0"/>
+<g fill="#fff" opacity=".85"><ellipse cx="120" cy="70" rx="48" ry="14"/><ellipse cx="150" cy="62" rx="30" ry="14"/><ellipse cx="380" cy="100" rx="40" ry="12"/></g>
+<ellipse cx="110" cy="360" rx="230" ry="80" fill="#6cbf5a"/><ellipse cx="540" cy="370" rx="260" ry="90" fill="#6cbf5a"/>
+<rect x="140" y="262" width="360" height="110" rx="6" fill="#8a5a2b"/><rect x="130" y="250" width="380" height="18" rx="6" fill="#4caf3a"/>
+<rect x="170" y="180" width="94" height="10" rx="4" fill="#b98b4e"/><rect x="376" y="180" width="94" height="10" rx="4" fill="#b98b4e"/><rect x="273" y="118" width="94" height="10" rx="4" fill="#b98b4e"/>
+<g transform="translate(250 250)">
+ <line x1="-7" y1="-30" x2="-10" y2="-2" stroke="#1e4fa8" stroke-width="10" stroke-linecap="round"/><line x1="7" y1="-30" x2="12" y2="-2" stroke="#1e4fa8" stroke-width="10" stroke-linecap="round"/>
+ <rect x="-17" y="-64" width="34" height="38" rx="9" fill="#3a8cff"/><circle cy="-76" r="13" fill="#f2c8a4"/><circle cx="4" cy="-78" r="2.5" fill="#111"/>
+ <line x1="14" y1="-54" x2="40" y2="-58" stroke="#3a8cff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="-58" r="7" fill="#f2c8a4"/>
+</g>
+<g transform="translate(400 232) rotate(-18)">
+ <line x1="-7" y1="-30" x2="-14" y2="-4" stroke="#a8243a" stroke-width="10" stroke-linecap="round"/><line x1="7" y1="-30" x2="8" y2="-2" stroke="#a8243a" stroke-width="10" stroke-linecap="round"/>
+ <rect x="-17" y="-64" width="34" height="38" rx="9" fill="#ff4a5e"/><circle cy="-76" r="13" fill="#e8b48c"/><circle cx="-4" cy="-78" r="2.5" fill="#111"/>
+</g>
+<g fill="#fff3c0"><circle cx="300" cy="190" r="5"/><circle cx="318" cy="176" r="4"/><circle cx="296" cy="168" r="3"/><circle cx="324" cy="198" r="3"/></g>
+<path d="M290 176 l14 -10 l-2 12 l16 -2 l-12 10 l10 10 l-16 -2 l-4 14 l-6 -14 l-14 4 l8 -12z" fill="#ffd23f" stroke="#e8412a" stroke-width="3"/>
+<g font-family="monospace" font-weight="700"><rect x="20" y="300" width="96" height="44" fill="#000" stroke="#3a8cff" stroke-width="4"/><text x="32" y="335" font-size="28" fill="#fff">32%</text>
+<rect x="524" y="300" width="96" height="44" fill="#000" stroke="#ff4a5e" stroke-width="4"/><text x="534" y="335" font-size="28" fill="#ff9a8a">118%</text></g>""",
+"""<linearGradient id="brosSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58b4ff"/><stop offset="1" stop-color="#d8f0ff"/></linearGradient>""")
+
+# ---------------------------------------------------------------- No, I'm Not an Oliver
+svg('no-im-not-an-oliver', """
+<rect width="640" height="360" fill="#0c0a10"/>
+<rect x="190" y="30" width="260" height="330" fill="#241b16"/>
+<rect x="210" y="50" width="220" height="310" fill="#3a2a1e"/>
+<rect x="250" y="80" width="140" height="120" fill="#0a0a12" stroke="#1a1410" stroke-width="10"/>
+<g>
+ <path d="M262 200 Q262 120 320 116 Q378 120 378 200Z" fill="#3a3346"/>
+ <path d="M272 132 L262 96 L292 118Z M368 132 L378 96 L348 118Z" fill="#3a3346"/>
+ <ellipse cx="298" cy="150" rx="12" ry="9" fill="#d9f25a"/><ellipse cx="342" cy="150" rx="12" ry="9" fill="#d9f25a"/>
+ <rect x="296" y="142" width="4" height="16" rx="2" fill="#0a0a12"/><rect x="340" y="142" width="4" height="16" rx="2" fill="#0a0a12"/>
+ <path d="M296 176 Q320 190 344 176" fill="none" stroke="#e9e2d6" stroke-width="3"/>
+ <path d="M302 178 l4 8 l4 -7 M330 178 l4 8 l4 -8" fill="#e9e2d6"/>
+</g>
+<rect x="250" y="80" width="140" height="120" fill="url(#glass)"/>
+<line x1="320" y1="80" x2="320" y2="200" stroke="#1a1410" stroke-width="6"/>
+<circle cx="404" cy="236" r="10" fill="#c9a23f"/><rect x="396" y="236" width="16" height="22" rx="3" fill="#8a6a2a"/>
+<path d="M0 360 L190 290 L190 360Z M640 360 L450 290 L450 360Z" fill="#050407"/>
+<path d="M90 360 L250 140 L390 140 L560 360Z" fill="#fff3c0" opacity=".06"/>
+<rect width="640" height="360" fill="url(#vig2)"/>""",
+"""<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="vig2" cx=".5" cy=".45" r=".7"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>""")
+
 print('covers written to', os.path.abspath(OUT))

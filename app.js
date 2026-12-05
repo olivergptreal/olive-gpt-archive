@@ -30,6 +30,10 @@ const COLORS = ['#9bbf4b', '#6fbf8e', '#4fb3c9', '#6b8cff', '#a77bf3', '#e07ad6'
 const GAMES = [
   { id: 'haunted-gpt-house', title: 'Haunted GPT House', genre: 'Horror', blurb: 'Survive six nights in a mansion stalked by Oliver GPT, Brad GPT and Owen AI.', meta: ['3D', 'Keyboard + mouse'] },
   { id: 'strikepoint', title: 'Strikepoint', genre: 'Shooter', blurb: 'Tactical first-person shooter with ten classic maps, bots and multiple modes.', meta: ['3D', 'Keyboard + mouse'] },
+  { id: 'no-im-not-an-oliver', title: "No, I'm Not an Oliver", genre: 'Horror', blurb: "Someone's knocking. Check their eyes, teeth and shadow before you open the door.", meta: ['Night by night', 'Sound on'] },
+  { id: 'oliver-bros', title: 'Oliver Bros', genre: 'Fighting', blurb: 'Platform brawler with seven fighters, four stages and one special per life.', meta: ['1P vs CPU', '2P local'] },
+  { id: 'olive-wars', title: 'Olive Wars', genre: 'Action', blurb: 'Survive 100 waves of hostile food. Stack up to six weapons and a pile of traits.', meta: ['Roguelite', 'Touch ready'] },
+  { id: 'super-oliver-grand-prix', title: 'Super Oliver Grand Prix', genre: 'Racing', blurb: 'Retro pixel racing: 12 cars, 3 tracks, 3 laps. Race the CPU or split-screen a friend.', meta: ['Retro', '2P split-screen'] },
   { id: 'instrument-legend', title: 'Instrument Legend', genre: 'Music', blurb: 'Grunge rhythm game. Play lead guitar, bass, drums or vocals through a full career.', meta: ['Rhythm', 'Career mode'] },
   { id: 'overtake', title: 'Overtake', genre: 'Racing', blurb: 'Weave through rush-hour interstate traffic as fast as you dare. Near misses score big.', meta: ['3D', 'Gamepad ready'] },
   { id: 'oliver-gpt-flight', title: 'Oliver GPT Flight', genre: 'Simulation', blurb: 'Take off, cruise above the clouds and land with full flaps, gear and autopilot.', meta: ['3D', 'Flight sim'] },
@@ -38,6 +42,8 @@ const GAMES = [
   { id: 'olivetomic', title: 'Olivetomic', genre: 'Strategy', blurb: 'Carve up a pixel world map: expand, sign pacts, build an air force and the bomb.', meta: ['Real-time', 'Diplomacy'] },
   { id: 'oliver-inc', title: 'Oliver Inc.', genre: 'Strategy', blurb: 'Design a fictional disease, start it in one country and spread it across the globe.', meta: ['Turn-based', 'Scenarios'] },
   { id: 'buckshot-rouloliver', title: 'Buckshot Rouloliver', genre: 'Horror', blurb: 'Live and blank shells, one shotgun, one table. Take your turn and pray.', meta: ['Tabletop', 'Short sessions'] },
+  { id: 'oliver-clicker', title: 'Oliver Clicker', genre: 'Idle', blurb: 'Click the face, bake Olivers, hire the Creel crew and climb to the octillions.', meta: ['Clicker', 'Auto-saves'] },
+  { id: 'oliver-gpt', title: 'Oliver GPT', genre: 'Chatbot', blurb: 'Chat with Oliver GPT. Works offline, or add your own AI key for the real brain.', meta: ['Chat', 'Themes'] },
   { id: 'olivecord', title: 'OliveCord', genre: 'Social', blurb: 'The Olive GPT chat site: servers, friends, DMs and avatar decorations.', meta: ['Website', 'Opens in new tab'], url: OLIVECORD_URL },
 ];
 

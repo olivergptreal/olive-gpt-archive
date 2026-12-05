@@ -28,6 +28,12 @@ Every Olive GPT game in one place, behind a members-only login, with a live chat
 | Olivetomic | `games/olivetomic.html` |
 | Oliver Inc. | `games/oliver-inc.html` |
 | Buckshot Rouloliver | `games/buckshot-rouloliver.html` |
+| No, I'm Not an Oliver | `games/no-im-not-an-oliver.html` |
+| Oliver Bros | `games/oliver-bros.html` |
+| Olive Wars | `games/olive-wars.html` |
+| Super Oliver Grand Prix | `games/super-oliver-grand-prix.html` |
+| Oliver Clicker | `games/oliver-clicker.html` |
+| Oliver GPT (chatbot) | `games/oliver-gpt.html` |
 | OliveCord | links to https://olivergptreal.github.io/Olivecord/ |
 
 ## Adding a game
