@@ -513,4 +513,51 @@ svg('olive-kart', f"""
 <pattern id="curbP" width="20" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#e6402e"/><rect x="10" width="10" height="10" fill="#fff"/></pattern>
 <linearGradient id="curb"><stop offset="0" stop-color="#e6402e"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#e6402e"/></linearGradient>""")
 
+# ---------------------------------------------------------------- OliveKombat LLV (arcade street brawler)
+import math
+burst = ' '.join(f'{390+math.cos(i*math.pi/9)*(70 if i%2==0 else 38):.0f},{130+math.sin(i*math.pi/9)*(54 if i%2==0 else 30):.0f}' for i in range(18))
+svg('olivekombat-llv', f"""
+<rect width="640" height="360" fill="url(#kbSky)"/>
+<g fill="#24163a">
+ <rect x="0" y="90" width="120" height="170"/><rect x="120" y="60" width="90" height="200"/><rect x="460" y="70" width="100" height="190"/><rect x="560" y="110" width="80" height="150"/>
+</g>
+<g fill="#ffd040" opacity=".55">{''.join(f'<rect x="{x}" y="{y}" width="10" height="12"/>' for x in (18,48,84,136,168,478,512,580,606) for y in (110,140,170,200))}</g>
+<rect x="138" y="76" width="56" height="22" fill="#e060ff"/><text x="166" y="92" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="15" fill="#1a1a1a">LLV</text>
+<rect x="478" y="86" width="64" height="20" fill="#80ff80"/><text x="510" y="101" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="13" fill="#1a1a1a">ARCADE</text>
+<rect x="0" y="258" width="640" height="102" fill="#3a3a3a"/><rect x="0" y="254" width="640" height="8" fill="#6a6a6a"/>
+<g stroke="#2a2a2a" stroke-width="2">{''.join(f'<line x1="{x}" y1="262" x2="{x-60}" y2="360"/>' for x in range(40, 720, 90))}</g>
+<g transform="translate(210 270)">
+ <ellipse cx="0" cy="0" rx="50" ry="9" fill="#000" opacity=".35"/>
+ <rect x="-22" y="-56" width="16" height="56" fill="#1a1a1a"/><rect x="8" y="-56" width="16" height="50" fill="#1a1a1a" transform="rotate(-24 16 -56)"/>
+ <rect x="-26" y="-6" width="22" height="8" fill="#e8e8e8"/>
+ <ellipse cx="0" cy="-102" rx="40" ry="50" fill="#8db83a" stroke="#101010" stroke-width="4"/>
+ <circle cx="0" cy="-150" r="10" fill="#e0372e" stroke="#101010" stroke-width="3"/>
+ <rect x="-34" y="-128" width="68" height="10" fill="#e060ff"/><path d="M-34 -124 l-22 -6 l4 10z" fill="#e060ff"/>
+ <circle cx="-12" cy="-104" r="9" fill="#fff" stroke="#101010" stroke-width="2.5"/><circle cx="14" cy="-104" r="9" fill="#fff" stroke="#101010" stroke-width="2.5"/>
+ <circle cx="-9" cy="-103" r="4" fill="#101010"/><circle cx="17" cy="-103" r="4" fill="#101010"/>
+ <path d="M-22 -116 l14 5 M24 -116 l-14 5" stroke="#101010" stroke-width="4" stroke-linecap="round"/>
+ <path d="M-8 -82 Q4 -88 14 -82" stroke="#101010" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <line x1="34" y1="-96" x2="120" y2="-110" stroke="#8db83a" stroke-width="14" stroke-linecap="round"/>
+ <circle cx="128" cy="-111" r="15" fill="#ffd040" stroke="#101010" stroke-width="3"/>
+ <line x1="-36" y1="-92" x2="-60" y2="-66" stroke="#8db83a" stroke-width="12" stroke-linecap="round"/><circle cx="-62" cy="-62" r="11" fill="#ffd040" stroke="#101010" stroke-width="3"/>
+</g>
+<g transform="translate(470 272) rotate(10)">
+ <ellipse cx="0" cy="0" rx="62" ry="10" fill="#000" opacity=".35"/>
+ <rect x="-30" y="-60" width="22" height="60" fill="#3a2a52"/><rect x="10" y="-60" width="22" height="60" fill="#3a2a52"/>
+ <rect x="-52" y="-196" width="104" height="144" rx="46" fill="#4f8a2a" stroke="#101010" stroke-width="4"/>
+ <g fill="#3a6a1e">{''.join(f'<circle cx="{x}" cy="{y}" r="5"/>' for x,y in [(-30,-170),(20,-150),(-20,-110),(28,-96),(-36,-80),(10,-180)])}</g>
+ <circle cx="-14" cy="-150" r="10" fill="#fff" stroke="#101010" stroke-width="2.5"/><circle cx="16" cy="-150" r="10" fill="#fff" stroke="#101010" stroke-width="2.5"/>
+ <path d="M-20 -146 l12 -4 M10 -150 l12 4" stroke="#101010" stroke-width="3"/>
+ <circle cx="-12" cy="-146" r="3" fill="#101010"/><circle cx="18" cy="-146" r="3" fill="#101010"/>
+ <path d="M-18 -120 Q0 -110 18 -120" stroke="#101010" stroke-width="4" fill="none"/>
+ <line x1="-52" y1="-130" x2="-84" y2="-110" stroke="#4f8a2a" stroke-width="18" stroke-linecap="round"/>
+ <line x1="52" y1="-130" x2="80" y2="-96" stroke="#4f8a2a" stroke-width="18" stroke-linecap="round"/>
+</g>
+<polygon points="{burst}" fill="#ffd040" stroke="#101010" stroke-width="4"/>
+<text x="390" y="142" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="32" fill="#e060ff" stroke="#101010" stroke-width="2" transform="rotate(-8 390 130)">POW!</text>
+<g font-family="Impact,Arial Black,sans-serif"><rect x="16" y="14" width="230" height="16" fill="#101010"/><rect x="18" y="16" width="190" height="12" fill="#80ff80"/>
+<rect x="394" y="14" width="230" height="16" fill="#101010"/><rect x="460" y="16" width="162" height="12" fill="#ffd040"/>
+<text x="320" y="32" text-anchor="middle" font-size="26" fill="#fff" stroke="#101010" stroke-width="1.5">KO</text></g>""",
+"""<linearGradient id="kbSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1036"/><stop offset=".6" stop-color="#7a2a7a"/><stop offset="1" stop-color="#ff8a50"/></linearGradient>""")
+
 print('covers written to', os.path.abspath(OUT))

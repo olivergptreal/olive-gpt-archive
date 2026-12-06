@@ -32,6 +32,7 @@ const GAMES = [
   { id: 'strikepoint', title: 'Strikepoint', genre: 'Shooter', blurb: 'Tactical first-person shooter with ten classic maps, bots and multiple modes.', meta: ['3D', 'Keyboard + mouse'] },
   { id: 'hearthside', title: 'Hearthside', genre: 'Life Sim', blurb: 'Build a home, live a life. Create Sims, design houses, pick careers and raise a household.', meta: ['Create-a-Sim', 'Build + Live modes'] },
   { id: 'need-for-speed-oliver', title: 'Need for Speed Oliver', genre: 'Racing', blurb: 'Street racing in Burningham. Take over four crews, tune your ride, outrun the cops and claim the Crown.', meta: ['Career mode', '2P split-screen'] },
+  { id: 'olivekombat-llv', title: 'OliveKombat LLV', genre: 'Fighting', blurb: 'Arcade beat-em-up on the streets of LLV. Eight fighters, big bosses, and Story, Arcade and Versus modes.', meta: ['Beat-em-up', '2P versus'] },
   { id: 'olive-kart', title: 'Olive Kart', genre: 'Racing', blurb: 'Kart racing across five cups and 25 tracks, from beaches to volcanoes to space. Pick a kart and upgrade it.', meta: ['3D', '2P split-screen'] },
   { id: 'bro-theft-wars', title: 'Bro Theft Wars', genre: 'Open World', blurb: 'Cause chaos in a low-poly city: jack cars, rob stores, steal choppers and survive five-star police chases.', meta: ['3D', 'Sandbox'] },
   { id: 'no-im-not-an-oliver', title: "No, I'm Not an Oliver", genre: 'Horror', blurb: "Someone's knocking. Check their eyes, teeth and shadow before you open the door.", meta: ['Night by night', 'Sound on'] },
